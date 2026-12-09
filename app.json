@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "MediRendezVous",
+    "slug": "medi-rendez-vous",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "medirendezvous",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#f4f6f1"
+    },
+    "android": {
+      "package": "com.medirdv.app",
+      "permissions": []
+    },
+    "ios": {
+      "bundleIdentifier": "com.medirdv.app"
+    },
+    "plugins": [
+      "expo-web-browser",
+      "@react-native-community/datetimepicker"
+    ]
+  }
+}

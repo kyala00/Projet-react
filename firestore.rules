@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSupportedCollection(collection) {
+      return collection in ['patients', 'medecins', 'specialites', 'cabinets', 'rendezvous'];
+    }
+
+    match /{collection}/{recordId} {
+      allow create: if request.auth != null
+        && isSupportedCollection(collection)
+        && request.resource.data.ownerId == request.auth.uid;
+      allow read, delete: if request.auth != null
+        && isSupportedCollection(collection)
+        && resource.data.ownerId == request.auth.uid;
+      allow update: if request.auth != null
+        && isSupportedCollection(collection)
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == request.auth.uid;
+    }
+  }
+}

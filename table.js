@@ -1,0 +1,66 @@
+export const TABLES = [
+	{
+		key: 'patients',
+		collection: 'patients',
+		label: 'Patients',
+		singular: 'patient',
+		fields: [
+			{ name: 'prenom', label: 'Prénom', type: 'text', required: true },
+			{ name: 'nom', label: 'Nom', type: 'text', required: true },
+			{ name: 'email', label: 'Courriel', type: 'email' },
+			{ name: 'telephone', label: 'Téléphone', type: 'tel' },
+			{ name: 'dateNaissance', label: 'Date de naissance', type: 'date' },
+			{ name: 'genre', label: 'Genre', type: 'select', options: ['Femme', 'Homme', 'Autre', 'Non précisé'] },
+		],
+	},
+	{
+		key: 'medecins',
+		collection: 'medecins',
+		label: 'Medecins',
+		singular: 'medecin',
+		fields: [
+			{ name: 'prenom', label: 'Prénom', type: 'text', required: true },
+			{ name: 'nom', label: 'Nom', type: 'text', required: true },
+			{ name: 'email', label: 'Courriel', type: 'email' },
+			{ name: 'telephone', label: 'Téléphone', type: 'tel' },
+			{ name: 'specialiteId', label: 'Spécialité', type: 'reference', collection: 'specialites' },
+			{ name: 'cabinetId', label: 'Cabinet', type: 'reference', collection: 'cabinets' },
+		],
+	},
+	{
+		key: 'specialites',
+		collection: 'specialites',
+		label: 'Spécialités',
+		singular: 'spécialité',
+		fields: [
+			{ name: 'nom', label: 'Nom', type: 'text', required: true },
+			{ name: 'description', label: 'Description', type: 'multiline' },
+		],
+	},
+	{
+		key: 'cabinets',
+		collection: 'cabinets',
+		label: 'Cabinets',
+		singular: 'cabinet',
+		fields: [
+			{ name: 'nom', label: 'Nom', type: 'text', required: true },
+			{ name: 'adresse', label: 'Adresse', type: 'text', required: true },
+			{ name: 'ville', label: 'Ville', type: 'text', required: true },
+			{ name: 'telephone', label: 'Téléphone', type: 'tel' },
+		],
+	},
+	{
+		key: 'rendezvous',
+		collection: 'rendezvous',
+		label: 'Rendez-vous',
+		singular: 'rendez-vous',
+		fields: [
+			{ name: 'patientId', label: 'Patient', type: 'reference', collection: 'patients', required: true },
+			{ name: 'medecinId', label: 'Médecin', type: 'reference', collection: 'medecins', required: true },
+			{ name: 'date', label: 'Date', type: 'date', required: true },
+			{ name: 'heure', label: 'Heure', type: 'time', required: true },
+			{ name: 'motif', label: 'Motif', type: 'multiline' },
+			{ name: 'statut', label: 'Statut', type: 'select', options: ['Planifié', 'Confirmé', 'Terminé', 'Annulé'], required: true },
+		],
+	},
+];
